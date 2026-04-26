@@ -1,0 +1,463 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  overflow-x: hidden;
+  background-color: #ffffff;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Mode Body */
+body.dark-mode {
+  background-color: #141414;
+  color: #ffffff;
+}
+
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.wow { visibility: visible !important; }
+.fadeIn { animation-name: fadeIn; animation-duration: 1s; animation-fill-mode: both; }
+.fadeInUp { animation-name: fadeInUp; animation-duration: 0.8s; animation-fill-mode: both; }
+.fadeInLeft { animation-name: fadeInLeft; animation-duration: 0.8s; animation-fill-mode: both; }
+.fadeInRight { animation-name: fadeInRight; animation-duration: 0.8s; animation-fill-mode: both; }
+.zoomIn { animation-name: zoomIn; animation-duration: 0.8s; animation-fill-mode: both; }
+
+/* ========== HEADER STYLES ========== */
+.ant-layout-header {
+  line-height: normal !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.ant-menu-horizontal {
+  border-bottom: none !important;
+}
+
+.ant-menu-item {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.ant-menu-item:hover { color: #ff6b35 !important; }
+.ant-menu-item-selected { color: #ff6b35 !important; }
+.ant-menu-item-selected .anticon { color: #ff6b35 !important; }
+
+/* Dark Mode Header */
+body.dark-mode .ant-menu-horizontal { background-color: transparent !important; }
+body.dark-mode .ant-menu-item { color: rgba(255, 255, 255, 0.85) !important; }
+body.dark-mode .ant-menu-item:hover { color: #ff6b35 !important; }
+body.dark-mode .ant-menu-submenu-title { color: rgba(255, 255, 255, 0.85) !important; }
+
+/* ========== BUTTON STYLES ========== */
+.ant-btn-primary {
+  background-color: #ff6b35 !important;
+  border-color: #ff6b35 !important;
+}
+.ant-btn-primary:hover {
+  background-color: #ff8255 !important;
+  border-color: #ff8255 !important;
+}
+.ant-btn-primary:focus {
+  background-color: #ff6b35 !important;
+  border-color: #ff6b35 !important;
+}
+
+/* Dark Mode Button */
+body.dark-mode .ant-btn-default {
+  background-color: #2a2a2a;
+  border-color: #434343;
+  color: #ffffff;
+}
+body.dark-mode .ant-btn-default:hover {
+  background-color: #3a3a3a;
+  border-color: #ff6b35;
+  color: #ff6b35;
+}
+body.dark-mode .ant-btn-link {
+  color: #ff6b35 !important;
+}
+
+/* ========== CARD STYLES ========== */
+.ant-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+  border-radius: 12px !important;
+}
+.ant-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+.ant-card-body { border-radius: 12px !important; }
+
+/* Dark Mode Card */
+body.dark-mode .ant-card {
+  background-color: #1f1f1f;
+  border-color: #303030;
+}
+body.dark-mode .ant-card-head {
+  border-bottom-color: #303030;
+}
+body.dark-mode .ant-card-head-title { color: #ffffff; }
+
+/* ========== MODAL STYLES ========== */
+.ant-modal-content {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+}
+.ant-modal-header {
+  border-radius: 20px 20px 0 0 !important;
+  border-bottom: 1px solid #f0f0f0 !important;
+  padding: 20px 24px !important;
+}
+.ant-modal-title {
+  font-size: 20px !important;
+  font-weight: bold !important;
+}
+.ant-modal-footer {
+  border-top: 1px solid #f0f0f0 !important;
+  padding: 16px 24px !important;
+}
+
+/* Dark Mode Modal */
+body.dark-mode .ant-modal-content { background-color: #1f1f1f; }
+body.dark-mode .ant-modal-header {
+  background-color: #1f1f1f;
+  border-bottom-color: #303030;
+}
+body.dark-mode .ant-modal-title { color: #ffffff; }
+body.dark-mode .ant-modal-close { color: rgba(255, 255, 255, 0.65); }
+body.dark-mode .ant-modal-close:hover { color: #ffffff; }
+
+/* ========== FORM STYLES ========== */
+.ant-input,
+.ant-select-selector,
+.ant-picker,
+.ant-input-number {
+  border-radius: 10px !important;
+}
+.ant-input-affix-wrapper { border-radius: 10px !important; }
+.ant-input:focus,
+.ant-select-focused .ant-select-selector,
+.ant-picker-focused {
+  border-color: #ff6b35 !important;
+  box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2) !important;
+}
+.ant-btn { border-radius: 30px !important; }
+
+/* Dark Mode Form */
+body.dark-mode .ant-input,
+body.dark-mode .ant-input-number,
+body.dark-mode .ant-picker {
+  background-color: #2a2a2a;
+  border-color: #434343;
+  color: #ffffff;
+}
+body.dark-mode .ant-input::placeholder { color: rgba(255, 255, 255, 0.45); }
+body.dark-mode .ant-input:hover,
+body.dark-mode .ant-input:focus { border-color: #ff6b35; }
+body.dark-mode .ant-select-selector {
+  background-color: #2a2a2a !important;
+  border-color: #434343 !important;
+  color: #ffffff !important;
+}
+body.dark-mode .ant-select-arrow { color: rgba(255, 255, 255, 0.45); }
+body.dark-mode .ant-form-item-label > label { color: rgba(255, 255, 255, 0.85); }
+
+/* ========== TYPOGRAPHY ========== */
+body.dark-mode .ant-typography { color: #ffffff; }
+body.dark-mode .ant-typography-secondary { color: rgba(255, 255, 255, 0.65); }
+body.dark-mode .ant-typography h1,
+body.dark-mode .ant-typography h2,
+body.dark-mode .ant-typography h3,
+body.dark-mode .ant-typography h4 { color: #ffffff; }
+
+/* ========== IMAGE RESPONSIVE ========== */
+.img-fluid {
+  max-width: 100%;
+  height: auto;
+}
+.single-image {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.single-image img {
+  transition: transform 0.3s ease;
+  width: 100%;
+  height: auto;
+}
+.single-image:hover img { transform: scale(1.05); }
+
+/* ========== STATS COUNTER STYLES ========== */
+.stat-item {
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.stat-item:hover { transform: translateY(-5px); }
+.stat-number {
+  font-size: 42px;
+  font-weight: bold;
+  color: #ff6b35;
+  line-height: 1;
+}
+.stat-label {
+  color: #666;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* Dark Mode Stats */
+body.dark-mode .stat-label { color: rgba(255, 255, 255, 0.65); }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .ant-layout-header { padding: 0 20px !important; }
+  .ant-typography { font-size: 32px !important; }
+  .stat-number { font-size: 32px !important; }
+  .stat-label { font-size: 12px !important; }
+}
+@media (max-width: 1024px) and (min-width: 769px) {
+  .ant-typography { font-size: 40px !important; }
+}
+
+/* ========== SCROLLBAR STYLES ========== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #ff6b35;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: #ff8255; }
+
+/* Dark Mode Scrollbar */
+body.dark-mode ::-webkit-scrollbar-track { background: #2a2a2a; }
+body.dark-mode ::-webkit-scrollbar-thumb { background: #ff6b35; }
+
+/* ========== LOADING SPINNER ========== */
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #ff6b35;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ========== UTILITY CLASSES ========== */
+.text-center { text-align: center; }
+.text-orange { color: #ff6b35; }
+.text-white { color: #ffffff; }
+.bg-orange { background-color: #ff6b35; }
+.bg-gradient { background: linear-gradient(135deg, #ff6b35, #ff8c42); }
+.rounded-full { border-radius: 50%; }
+.rounded-lg { border-radius: 12px; }
+.rounded-xl { border-radius: 20px; }
+.shadow-sm { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); }
+.shadow-md { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+.shadow-lg { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+
+/* ========== CONTAINER ========== */
+.container-custom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ========== SECTION TITLE ========== */
+.section-title {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.section-title h2 {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+.section-title p {
+  font-size: 16px;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Dark Mode Section Title */
+body.dark-mode .section-title p { color: rgba(255, 255, 255, 0.65); }
+
+/* ========== HOVER EFFECTS ========== */
+.hover-lift { transition: transform 0.3s ease; }
+.hover-lift:hover { transform: translateY(-5px); }
+.hover-scale { transition: transform 0.3s ease; }
+.hover-scale:hover { transform: scale(1.05); }
+
+/* ========== GRADIENT TEXT ========== */
+.gradient-text {
+  background: linear-gradient(135deg, #ff6b35, #ff8c42);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========== SERVICES SECTION ========== */
+.services-section {
+  background-color: #f8f9fa;
+}
+body.dark-mode .services-section {
+  background-color: #0d0d0d;
+}
+
+/* ========== LOCATION SECTION ========== */
+.location-section {
+  background-color: #ffffff;
+}
+body.dark-mode .location-section {
+  background-color: #141414;
+}
+
+/* ========== FOOTER SECTION ========== */
+footer {
+  background-color: #ffffff;
+}
+body.dark-mode footer {
+  background-color: #0a0a0a !important;
+}
+
+/* ========== ABOUT SECTION ========== */
+.about-section {
+  background-color: #ffffff;
+}
+body.dark-mode .about-section {
+  background-color: #141414;
+}
+
+/* ========== HERO SECTION ========== */
+.hero-section {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+body.dark-mode .hero-section {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+/* ========== DARK MODE TRANSITION ========== */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* ========== PAGINATION DARK MODE ========== */
+body.dark-mode .ant-pagination-item {
+  background-color: #2a2a2a;
+  border-color: #434343;
+}
+body.dark-mode .ant-pagination-item a { color: #ffffff; }
+body.dark-mode .ant-pagination-item-active {
+  background-color: #ff6b35;
+  border-color: #ff6b35;
+}
+body.dark-mode .ant-pagination-item-active a { color: #ffffff; }
+
+/* ========== SELECT DROPDOWN DARK MODE ========== */
+body.dark-mode .ant-select-dropdown {
+  background-color: #1f1f1f;
+}
+body.dark-mode .ant-select-item { color: #ffffff; }
+body.dark-mode .ant-select-item-option-selected {
+  background-color: #ff6b35;
+}
+body.dark-mode .ant-select-item:hover {
+  background-color: #2a2a2a;
+}
+
+/* ========== DROPDOWN MENU DARK MODE ========== */
+body.dark-mode .ant-dropdown-menu {
+  background-color: #1f1f1f;
+}
+body.dark-mode .ant-dropdown-menu-item {
+  color: rgba(255, 255, 255, 0.85);
+}
+body.dark-mode .ant-dropdown-menu-item:hover {
+  background-color: #2a2a2a;
+}
+
+/* ========== TABS DARK MODE ========== */
+body.dark-mode .ant-tabs-tab {
+  color: rgba(255, 255, 255, 0.65);
+}
+body.dark-mode .ant-tabs-tab-active {
+  color: #ff6b35;
+}
+body.dark-mode .ant-tabs-ink-bar {
+  background-color: #ff6b35;
+}
+
+/* ========== ALERT DARK MODE ========== */
+body.dark-mode .ant-alert-info {
+  background-color: #1f1f1f;
+  border-color: #303030;
+}
+body.dark-mode .ant-alert-message {
+  color: #ffffff;
+}
+
+/* Lenis Smooth Scroll Styles */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
